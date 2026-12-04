@@ -1,11 +1,10 @@
--- 03_analysis.sql
+-- pricing_landscape.sql in q1_pricing
 -- Research questions on the Steam Games dataset.
--- Run order: 01_ingestion.sql, 02_schema.sql, then this file.
+-- Run order: 01_ingestion.sql, 02_schema.sql
 
 -- ============================================================
--- Q1: Price landscape
+-- Q1: Pricing landscape
 -- How much of Steam's catalog is free, and where do paid prices sit?
--- What are min, median, max prices in the catalog?
 WITH stats AS (
     SELECT
         COUNT(*) AS total_games,
@@ -26,9 +25,4 @@ SELECT
     paid_p90,
     ROUND(paid_p90 / paid_median, 2)            AS tail_multiple
 FROM stats;
-SELECT
-    MIN(price) FILTER (WHERE price > 0)  AS paid_min,
-    MEDIAN(price) FILTER (WHERE price > 0) AS paid_median,
-    MAX(price) AS price_max
-FROM games
 -- ===========================================================

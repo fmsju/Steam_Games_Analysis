@@ -1,16 +1,16 @@
 # run_analysis.py
 # Rebuilds the database and runs all analysis queries in order.
+from pathlib import Path
 import duckdb
 
-con = duckdb.connect('steam.duckdb')
-for f in ['sql/01_ingestion.sql', 'sql/02_schema.sql', 'sql/03_analysis.sql']:
-    	print(f'--- running {f}')
-    	con.execute(open(f).read())
+ROOT = Path(__file__).resolve().parent
+con = duckdb.connect(ROOT / "steam.duckdb")
 
-for q in ['sql/03_analysis.sql']:
-    print(f'\n=== {q.split("/")[-1]} ===')
-    statements = [s.strip() for s in open(q).read().split(';') if s.strip()]
-    for stmt in statements:
-        result = con.execute(stmt).fetch_df()
-        if not result.empty:
-            print(result, '\n')
+for f in ("sql/01_ingestion.sql", "sql/02_schema.sql"):
+    con.execute((ROOT / f).read_text())
+
+for q_dir in sorted((ROOT / "sql" / "analysis").glob("*")):
+    print(f"\n===== {q_dir.name} =====")
+    for sql_file in sorted(q_dir.glob("*.sql")):
+        print(f"\n-- {sql_file.stem}")
+        print(con.sql(sql_file.read_text()).df())
