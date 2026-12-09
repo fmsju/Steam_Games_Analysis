@@ -10,6 +10,6 @@ SELECT COUNT(*) FILTER (WHERE price IS NULL) AS price_null_count,
         COUNT(*) FILTER (WHERE release_date IS NULL) AS release_date_null_count,
         COUNT(*) FILTER (WHERE positive + negative = 0) AS zero_reviews_count,
         COUNT(*) AS total_rows, 
-        COUNT(DISTINCT appid) AS distinct_appids
+        COUNT(DISTINCT appid) AS distinct_appids,
         COUNT(*) - COUNT(DISTINCT appid) AS duplicate_rows
 FROM games
