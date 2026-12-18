@@ -7,6 +7,6 @@ SELECT
     positive + negative                               AS volume,
     positive * 1.0 / (positive + negative)            AS pos_rate
 FROM games
-WHERE positive + negative >= 100
+WHERE positive + negative >= 1000
 ORDER BY pos_rate ASC, volume DESC, appid
 LIMIT 100;
